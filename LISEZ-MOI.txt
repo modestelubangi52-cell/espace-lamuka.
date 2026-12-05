@@ -1,0 +1,27 @@
+ESPACE LAMUKA — version optimisée pour téléphone
+=================================================
+
+Cette version a une interface mobile avec navigation en bas de l'écran.
+Elle inclut les fichiers PWA (manifest + service worker) pour pouvoir être
+ajoutée à l'écran d'accueil après publication sur une adresse HTTPS.
+
+Pour tester sur téléphone :
+- Il faut d'abord publier ces fichiers sur un hébergement HTTPS.
+- Ouvrir l'adresse du site dans Safari (iPhone) ou Chrome (Android).
+- iPhone : bouton Partager > Sur l'écran d'accueil.
+- Android : menu Chrome > Installer l'application / Ajouter à l'écran d'accueil.
+
+Important :
+- Un fichier HTML ouvert directement depuis le téléphone n'est pas une
+  application web installable complète.
+- Les données restent locales au navigateur. Elles ne sont pas synchronisées
+  entre le téléphone et un ordinateur.
+- Avant usage réel, il faut connecter une base de données distante sécurisée
+  et une authentification serveur. Les codes provisoires du prototype ne sont
+  pas adaptés à un établissement en exploitation.
+- Les rapports WhatsApp automatiques ne sont pas encore configurés.
+
+Codes de démonstration :
+DG : LamukaDG2026!
+Manager : LamukaManager2026!
+Changez-les dans Paramètres avant les essais.

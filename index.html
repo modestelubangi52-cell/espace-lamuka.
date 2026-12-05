@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081b35"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Espace Lamuka">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg">
+<title>ESPACE LAMUKA — Administration</title>
+<style>
+:root{--navy:#081b35;--navy2:#102b4d;--gold:#d5ad55;--bg:#f4f6fa;--ink:#182335;--muted:#718096;--line:#e5e9f0;--white:#fff;--red:#b42318;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:white;font-weight:650}button.gold{background:var(--gold);color:#17253a}button.light{background:#edf1f6;color:var(--navy)}button.danger{background:#fff0ef;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d7deea;border-radius:8px;background:white;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d5ad5522}label{display:block;font-size:12px;font-weight:700;color:#526176;margin:0 0 6px}.field{margin-bottom:13px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:24px;background:#ffffff0c}.brand b{display:block;letter-spacing:1.4px}.brand small{color:#b9c5d5;letter-spacing:2px;font-size:9px}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 75% 20%,#183c64 0,#0b203b 38%,#061426 100%);color:white}.login-card{width:min(440px,100%);background:#ffffff0c;border:1px solid #ffffff20;border-radius:20px;padding:28px;backdrop-filter:blur(10px);box-shadow:0 25px 80px #0005}.login-card h1{font-size:22px;letter-spacing:2px;margin:22px 0 4px}.login-card p{color:#c1cbd8;margin:0 0 22px}.login-card label{color:#d5deea}.login-card input,.login-card select{background:#fff}.flag{height:7px;background:linear-gradient(90deg,#123f91 0 33%,#fff 33% 66%,#d43a43 66%);border-radius:5px;margin-top:18px}
+.app{display:none;min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--navy);color:white;padding:22px 15px;display:flex;flex-direction:column;z-index:5}.sidebar .brand{padding:3px 8px 24px}.nav{display:grid;gap:5px}.nav button{background:transparent;text-align:left;color:#c4cfdd;font-weight:550;padding:11px 12px}.nav button.active,.nav button:hover{background:#ffffff16;color:white}.nav button span{display:inline-block;width:27px;color:var(--gold)}.side-foot{margin-top:auto;border-top:1px solid #ffffff20;padding:15px 8px;color:#b9c5d5;font-size:12px}
+main{margin-left:245px;padding:25px 30px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}.topbar h2{margin:0;font-size:25px}.topbar p{margin:4px 0 0;color:var(--muted);font-size:13px}.userpill{background:white;border:1px solid var(--line);padding:9px 12px;border-radius:10px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 12px #14243b08}.metric small{color:var(--muted);font-weight:650}.metric strong{display:block;font-size:25px;margin-top:9px}.metric em{font-style:normal;color:var(--muted);font-size:11px}.panel{margin-bottom:18px}.panel h3{margin:0 0 15px;font-size:16px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.section-head h3{margin:0}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.formgrid .field{margin:0}.formgrid .wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:#718096;background:#f8fafc;font-size:11px;text-transform:uppercase;letter-spacing:.4px}th,td{padding:11px 9px;border-bottom:1px solid var(--line)}td{vertical-align:middle}.tablewrap{overflow:auto}.muted{color:var(--muted)}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf3fa;color:#36516f;font-size:11px;font-weight:700}.tag.green{background:#e8f7ef;color:#13744d}.tag.orange{background:#fff4df;color:#9a6410}.empty{text-align:center;padding:26px;color:var(--muted)}.actions{display:flex;gap:7px;flex-wrap:wrap}.notice{padding:12px 14px;background:#fff8e8;border:1px solid #f2dfb5;color:#795719;border-radius:10px;font-size:12px;margin-bottom:17px}.hidden{display:none!important}.right{text-align:right}.smallbtn{padding:6px 9px;font-size:11px}.toast{position:fixed;right:20px;bottom:20px;background:#102b4d;color:white;padding:12px 16px;border-radius:10px;box-shadow:0 8px 30px #0003;z-index:20}
+@media(max-width:900px){.sidebar{width:68px;padding:15px 8px}.sidebar .brand b,.sidebar .brand small,.nav button .navtxt,.side-foot{display:none}.sidebar .brand{padding:5px 4px 22px}.nav button{text-align:center;padding:12px 5px}.nav button span{width:auto}main{margin-left:68px;padding:20px 16px}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){
+.topbar{align-items:flex-start;flex-direction:column}.cards{gap:9px}.metric strong{font-size:20px}
+.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}
+main{padding:14px 10px 92px;margin-left:0}
+.sidebar{inset:auto 0 0 0;width:100%;height:70px;padding:6px 5px;background:#081b35;border-top:1px solid #d5ad55}
+.sidebar .brand,.side-foot{display:none}
+.nav{display:flex;justify-content:space-around;gap:2px;height:100%;overflow-x:auto}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:58px;padding:5px 4px;font-size:10px;white-space:nowrap}
+.nav button span{width:auto;font-size:17px;line-height:18px}
+.nav button .navtxt{display:block;font-size:9px;font-style:normal}
+.userpill{font-size:12px}
+.panel{padding:13px}
+table{font-size:12px}th,td{padding:9px 7px}
+.login-card{padding:23px 19px}
+}
+</style>
+</head>
+<body>
+<div id="login">
+ <div class="login-card">
+  <div class="brand"><div class="mark">✡</div><div><b>ESPACE LAMUKA</b><small>BAR & LOUNGE</small></div></div>
+  <h1>ESPACE ADMINISTRATIF</h1><p>Connectez-vous pour gérer votre établissement.</p>
+  <div class="field"><label>PROFIL</label><select id="loginRole"><option value="DG">Directeur général — Laurent Bagaya</option><option value="Manager">Manager — Richard</option></select></div>
+  <div class="field"><label>MOT DE PASSE</label><input id="loginPass" type="password" placeholder="Mot de passe"></div>
+  <button style="width:100%" onclick="login()">Se connecter</button>
+  <div class="flag"></div>
+  <p style="font-size:11px;margin:14px 0 0">Première utilisation : connectez-vous avec le code provisoire indiqué dans le guide, puis changez-le.</p>
+ </div>
+</div>
+<div class="app" id="app">
+ <aside class="sidebar">
+  <div class="brand"><div class="mark">✡</div><div><b>ESPACE LAMUKA</b><small>BAR & LOUNGE</small></div></div>
+  <nav class="nav" id="nav">
+   <button class="active" data-page="dashboard"><span>⌂</span><i class="navtxt">Tableau de bord</i></button>
+   <button data-page="sales"><span>▣</span><i class="navtxt">Ventes</i></button>
+   <button data-page="products"><span>◈</span><i class="navtxt">Produits & stock</i></button>
+   <button data-page="expenses"><span>↘</span><i class="navtxt">Dépenses</i></button>
+   <button data-page="credits"><span>◷</span><i class="navtxt">Crédits clients</i></button>
+   <button data-page="closure"><span>▤</span><i class="navtxt">Clôture de caisse</i></button>
+   <button data-page="reports"><span>▥</span><i class="navtxt">Rapports</i></button>
+   <button data-page="settings" class="dg-only"><span>⚙</span><i class="navtxt">Paramètres</i></button>
+  </nav>
+  <div class="side-foot">Administration sécurisée<br>Version de démarrage · 2026</div>
+ </aside>
+ <main>
+  <header class="topbar"><div><h2 id="pageTitle">Tableau de bord</h2><p id="today"></p></div><div class="userpill"><b id="who"></b> · <button class="light smallbtn" onclick="logout()">Déconnexion</button></div></header>
+  <div class="notice">Version de démarrage locale : les données sont enregistrées dans ce navigateur. Pour une utilisation réelle à plusieurs appareils, il faudra connecter une base de données sécurisée et héberger le site.</div>
+  <section id="page-dashboard" class="page">
+   <div class="cards">
+    <div class="card metric"><small>VENTES ENCAISSÉES</small><strong id="mSales">0 $</strong><em>USD équivalent aujourd'hui</em></div>
+    <div class="card metric"><small>DÉPENSES</small><strong id="mExpenses">0 $</strong><em>USD équivalent aujourd'hui</em></div>
+    <div class="card metric"><small>CRÉDITS À RÉCUPÉRER</small><strong id="mCredits">0 $</strong><em>Solde clients</em></div>
+    <div class="card metric"><small>ARTICLES EN STOCK</small><strong id="mStock">0</strong><em>Unités enregistrées</em></div>
+   </div>
+   <div class="grid2"><div class="panel"><div class="section-head"><h3>Dernières ventes</h3><button class="light smallbtn" onclick="showPage('sales')">Voir les ventes</button></div><div id="recentSales"></div></div>
+   <div class="panel"><h3>État rapide</h3><div id="quickStats" class="muted">Aucune opération enregistrée.</div><hr style="border:0;border-top:1px solid var(--line);margin:15px 0"><p class="muted" style="font-size:12px">Taux de référence : <b id="rateView"></b></p></div></div>
+  </section>
+  <section id="page-sales" class="page hidden">
+   <div class="panel"><h3>Enregistrer une vente</h3><div class="formgrid">
+    <div class="field"><label>PRODUIT</label><select id="saleProduct"></select></div><div class="field"><label>QUANTITÉ</label><input id="saleQty" type="number" min="1" value="1"></div>
+    <div class="field"><label>PRIX UNITAIRE</label><input id="salePrice" type="number" min="0" step=".01" placeholder="Prix de vente"></div><div class="field"><label>DEVISE</label><select id="saleCurrency"><option>USD</option><option>CDF</option></select></div>
+    <div class="field"><label>MODE DE PAIEMENT</label><select id="saleMethod"><option>Espèces</option><option>M-Pesa</option><option>Airtel Money</option><option>Orange Money</option><option>Crédit client</option></select></div>
+    <div class="field"><label>NOM DU CLIENT (si crédit)</label><input id="saleCustomer" placeholder="Nom du client"></div>
+    <div class="wide"><button onclick="addSale()">Enregistrer la vente</button></div>
+   </div></div>
+   <div class="panel"><h3>Historique des ventes</h3><div id="salesTable"></div></div>
+  </section>
+  <section id="page-products" class="page hidden">
+   <div class="panel"><h3>Ajouter ou modifier un produit</h3><div class="formgrid">
+    <div class="field"><label>NOM DU PRODUIT</label><input id="pName" placeholder="Nom de la boisson"></div><div class="field"><label>STOCK INITIAL / AJOUT</label><input id="pStock" type="number" min="0" value="0"></div>
+    <div class="field"><label>PRIX D'ACHAT (USD)</label><input id="pCost" type="number" min="0" step=".01" value="0"></div><div class="field"><label>PRIX DE VENTE (USD)</label><input id="pPrice" type="number" min="0" step=".01" value="0"></div>
+    <div class="wide"><button onclick="saveProduct()">Ajouter le produit</button></div>
+   </div></div>
+   <div class="panel"><h3>Catalogue et stock</h3><div id="productsTable"></div></div>
+  </section>
+  <section id="page-expenses" class="page hidden">
+   <div class="panel"><h3>Enregistrer une dépense</h3><div class="formgrid">
+    <div class="field"><label>DESCRIPTION</label><input id="expDesc" placeholder="Ex. transport, électricité"></div><div class="field"><label>MONTANT</label><input id="expAmount" type="number" min="0" step=".01"></div>
+    <div class="field"><label>DEVISE</label><select id="expCurrency"><option>USD</option><option>CDF</option></select></div><div class="field"><label>CATÉGORIE</label><select id="expCategory"><option>Approvisionnement</option><option>Personnel</option><option>Électricité / eau</option><option>Transport</option><option>Autre</option></select></div>
+    <div class="wide"><button onclick="addExpense()">Enregistrer la dépense</button></div></div></div>
+    <div class="panel"><h3>Historique des dépenses</h3><div id="expensesTable"></div></div>
+  </section>
+  <section id="page-credits" class="page hidden">
+   <div class="panel"><h3>Remboursement d'un crédit</h3><div class="formgrid">
+    <div class="field"><label>CLIENT</label><select id="creditCustomer"></select></div><div class="field"><label>MONTANT REMBOURSÉ</label><input id="creditPay" type="number" min="0" step=".01"></div>
+    <div class="field"><label>DEVISE</label><select id="creditCurrency"><option>USD</option><option>CDF</option></select></div><div class="wide"><button onclick="payCredit()">Enregistrer le remboursement</button></div>
+   </div></div><div class="panel"><h3>Clients débiteurs</h3><div id="creditsTable"></div></div>
+  </section>
+  <section id="page-closure" class="page hidden">
+   <div class="panel"><h3>Clôture manuelle de caisse</h3><p class="muted">Effectuez la clôture lorsque vous le souhaitez. Comparez les montants attendus aux montants réellement comptés.</p>
+    <div class="cards" style="grid-template-columns:repeat(2,1fr)"><div class="card metric"><small>ENCAISSEMENTS ATTENDUS USD</small><strong id="expectedUSD">0 $</strong></div><div class="card metric"><small>ENCAISSEMENTS ATTENDUS CDF</small><strong id="expectedCDF">0 CDF</strong></div></div>
+    <div class="formgrid"><div class="field"><label>ESPÈCES USD COMPTÉES</label><input id="countUSD" type="number" min="0" step=".01" value="0"></div><div class="field"><label>ESPÈCES CDF COMPTÉES</label><input id="countCDF" type="number" min="0" step="1" value="0"></div><div class="wide"><button onclick="closeCash()">Enregistrer la clôture</button></div></div>
+   </div><div class="panel"><h3>Historique des clôtures</h3><div id="closuresTable"></div></div>
+  </section>
+  <section id="page-reports" class="page hidden"><div class="panel"><div class="section-head"><h3>Rapport d'activité</h3><button onclick="downloadReport()" class="gold">Télécharger le rapport CSV</button></div><div id="reportSummary"></div></div></section>
+  <section id="page-settings" class="page hidden">
+   <div class="panel"><h3>Paramètres généraux (DG uniquement)</h3><div class="formgrid">
+    <div class="field"><label>TAUX DE CHANGE — 1 USD = ? CDF</label><input id="exchangeRate" type="number" min="1" step="1"></div>
+    <div class="field"><label>ÉTABLISSEMENT</label><input value="ESPACE LAMUKA — Bar & Lounge" disabled></div>
+    <div class="wide"><button onclick="saveSettings()">Enregistrer les paramètres</button></div></div></div>
+   <div class="panel"><h3>Comptes et accès</h3><p class="muted">Le prototype utilise des codes locaux de démonstration. Ne l'utilisez pas pour protéger des données financières réelles.</p>
+    <div class="formgrid"><div class="field"><label>NOUVEAU CODE DG</label><input id="newDgPass" type="password" placeholder="Nouveau code DG"></div><div class="field"><label>NOUVEAU CODE MANAGER</label><input id="newMgrPass" type="password" placeholder="Nouveau code Manager"></div><div class="wide"><button onclick="changePasswords()">Changer les codes</button></div></div>
+   </div>
+   <div class="panel"><h3>Moyens de paiement prévus</h3><p>M-Pesa · Airtel Money · Orange Money · Espèces USD/CDF</p><p class="muted">Les numéros Mobile Money seront ajoutés lorsque tu les auras. L'envoi automatique WhatsApp devra être configuré séparément.</p></div>
+  </section>
+ </main>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const KEY='lamuka_data_v1', PASSKEY='lamuka_pass_v1';
+const initialProducts=['Primus','Turbo King','Simba','Tembo','Amstel','Coca-Cola','Fanta','Eau','Whisky','Jus'];
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{products:initialProducts.map((name,i)=>({id:i+1,name,stock:0,cost:0,price:0})),sales:[],expenses:[],credits:[],closures:[],rate:2300};
+let passwords=JSON.parse(localStorage.getItem(PASSKEY)||'null')||{DG:'LamukaDG2026!',Manager:'LamukaManager2026!'};
+let role=null, user=null;
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));renderAll()};
+const money=(n,c='USD')=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(Number(n)||0)+' '+c;
+const usd=(n,c)=>c==='CDF'?Number(n)/data.rate:Number(n);
+const now=()=>new Date().toLocaleString('fr-FR');
+const today=()=>new Date().toLocaleDateString('fr-FR');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2600)}
+function login(){let r=document.getElementById('loginRole').value,p=document.getElementById('loginPass').value;if(p!==passwords[r]){toast('Code incorrect. Vérifie le profil et le code.');return}role=r;user=r==='DG'?'Laurent Bagaya':'Richard';document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';document.getElementById('who').textContent=user+' ('+r+')';document.querySelectorAll('.dg-only').forEach(x=>x.classList.toggle('hidden',r!=='DG'));document.getElementById('today').textContent='Bienvenue · '+today();showPage('dashboard');renderAll()}
+function logout(){role=null;document.getElementById('app').style.display='none';document.getElementById('login').style.display='grid';document.getElementById('loginPass').value=''}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+function showPage(p){if(p==='settings'&&role!=='DG'){toast('Réservé au Directeur général.');return}document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));let titles={dashboard:'Tableau de bord',sales:'Ventes',products:'Produits & stock',expenses:'Dépenses',credits:'Crédits clients',closure:'Clôture de caisse',reports:'Rapports',settings:'Paramètres'};document.getElementById('pageTitle').textContent=titles[p];renderAll()}
+function table(headers,rows){if(!rows.length)return '<div class="empty">Aucune donnée pour le moment.</div>';return '<div class="tablewrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
+function renderAll(){if(!role)return;let salesToday=data.sales.filter(x=>x.date.slice(0,10)===new Date().toISOString().slice(0,10));let total=salesToday.filter(x=>x.method!=='Crédit client').reduce((a,x)=>a+usd(x.total,x.currency),0);let exp=data.expenses.filter(x=>x.date.slice(0,10)===new Date().toISOString().slice(0,10)).reduce((a,x)=>a+usd(x.amount,x.currency),0);let debts=data.credits.reduce((a,x)=>a+x.balanceUSD,0);
+document.getElementById('mSales').textContent=money(total);document.getElementById('mExpenses').textContent=money(exp);document.getElementById('mCredits').textContent=money(debts);document.getElementById('mStock').textContent=data.products.reduce((a,x)=>a+Number(x.stock),0);document.getElementById('rateView').textContent='1 USD = '+data.rate+' CDF';
+document.getElementById('recentSales').innerHTML=table(['Date','Produit','Total','Paiement'],data.sales.slice(-5).reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.product)}</td><td>${money(x.total,x.currency)}</td><td>${esc(x.method)}</td></tr>`));
+document.getElementById('quickStats').innerHTML=`<p>Ventes enregistrées : <b>${data.sales.length}</b></p><p>Dépenses enregistrées : <b>${data.expenses.length}</b></p><p>Clients débiteurs : <b>${data.credits.filter(x=>x.balanceUSD>0).length}</b></p><p>Clôtures effectuées : <b>${data.closures.length}</b></p>`;
+let ps=document.getElementById('saleProduct');let selected=ps.value;ps.innerHTML=data.products.map(p=>`<option value="${p.id}">${esc(p.name)} — stock: ${p.stock}</option>`).join('');if(selected)ps.value=selected;document.getElementById('salePrice').value=data.products.find(p=>p.id==ps.value)?.price||0;
+document.getElementById('productsTable').innerHTML=table(['Produit','Stock','Achat USD','Vente USD','Action'],data.products.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${p.stock}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td><button class="light smallbtn" onclick="restock(${p.id})">+ Stock</button> <button class="light smallbtn" onclick="editProduct(${p.id})">Modifier</button></td></tr>`));
+document.getElementById('salesTable').innerHTML=table(['Date','Responsable','Produit','Qté','Total','Paiement'],data.sales.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.user)}</td><td>${esc(x.product)}</td><td>${x.qty}</td><td>${money(x.total,x.currency)}</td><td>${esc(x.method)}</td></tr>`));
+document.getElementById('expensesTable').innerHTML=table(['Date','Description','Catégorie','Montant','Responsable'],data.expenses.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.desc)}</td><td>${esc(x.category)}</td><td>${money(x.amount,x.currency)}</td><td>${esc(x.user)}</td></tr>`));
+let cs=[...new Set(data.credits.map(x=>x.customer))];document.getElementById('creditCustomer').innerHTML=cs.map(c=>`<option>${esc(c)}</option>`).join('');document.getElementById('creditsTable').innerHTML=table(['Client','Solde USD','Dernière activité'],data.credits.slice().reverse().map(x=>`<tr><td>${esc(x.customer)}</td><td>${money(x.balanceUSD)}</td><td>${esc(x.updated)}</td></tr>`));
+let paid=data.sales.filter(x=>x.method!=='Crédit client');let expAll=data.expenses.reduce((a,x)=>a+usd(x.amount,x.currency),0);let rev=paid.reduce((a,x)=>a+usd(x.total,x.currency),0);let cost=data.sales.reduce((a,x)=>{let p=data.products.find(p=>p.name===x.product);return a+(p?Number(p.cost)*x.qty:0)},0);document.getElementById('reportSummary').innerHTML=`<div class="cards"><div class="card metric"><small>ENCAISSEMENTS CUMULÉS</small><strong>${money(rev)}</strong></div><div class="card metric"><small>DÉPENSES CUMULÉES</small><strong>${money(expAll)}</strong></div><div class="card metric"><small>COÛT D'ACHAT ESTIMÉ</small><strong>${money(cost)}</strong></div><div class="card metric"><small>MARGE ESTIMÉE AVANT AUTRES CHARGES</small><strong>${money(rev-cost-expAll)}</strong></div></div><p class="muted">Les ventes à crédit ne sont pas comptées comme encaissements. Les chiffres sont calculés à partir des données saisies.</p>`;
+let expSalesUSD=paid.filter(x=>x.currency==='USD').reduce((a,x)=>a+x.total,0),expSalesCDF=paid.filter(x=>x.currency==='CDF').reduce((a,x)=>a+x.total,0);document.getElementById('expectedUSD').textContent=money(expSalesUSD);document.getElementById('expectedCDF').textContent=money(expSalesCDF);
+document.getElementById('closuresTable').innerHTML=table(['Date','Attendu USD','Compté USD','Écart USD','Attendu CDF','Compté CDF','Responsable'],data.closures.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${money(x.expectedUSD)}</td><td>${money(x.countUSD)}</td><td>${money(x.countUSD-x.expectedUSD)}</td><td>${money(x.expectedCDF,'CDF')}</td><td>${money(x.countCDF,'CDF')}</td><td>${esc(x.user)}</td></tr>`));
+if(document.getElementById('exchangeRate'))document.getElementById('exchangeRate').value=data.rate;
+}
+document.getElementById('saleProduct').addEventListener('change',()=>{document.getElementById('salePrice').value=data.products.find(p=>p.id==document.getElementById('saleProduct').value)?.price||0});
+function addSale(){let p=data.products.find(p=>p.id==document.getElementById('saleProduct').value),q=Number(document.getElementById('saleQty').value),price=Number(document.getElementById('salePrice').value),cur=document.getElementById('saleCurrency').value,method=document.getElementById('saleMethod').value,customer=document.getElementById('saleCustomer').value.trim();if(!p||q<1||price<=0){toast('Choisis un produit, une quantité et un prix valides.');return}if(p.stock<q){toast('Stock insuffisant. Ajoute du stock avant la vente.');return}if(method==='Crédit client'&&!customer){toast('Indique le nom du client pour une vente à crédit.');return}let total=q*price;p.stock-=q;let item={date:new Date().toISOString(),product:p.name,qty:q,price,total,currency:cur,method,customer,user};data.sales.push(item);if(method==='Crédit client'){let debt=data.credits.find(x=>x.customer.toLowerCase()===customer.toLowerCase());if(!debt){debt={customer,balanceUSD:0,updated:now(),history:[]};data.credits.push(debt)}debt.balanceUSD+=usd(total,cur);debt.updated=now();debt.history.push({amount:usd(total,cur),type:'crédit',date:now()})}save();document.getElementById('saleQty').value=1;document.getElementById('saleCustomer').value='';toast('Vente enregistrée. Stock mis à jour.')}
+function saveProduct(){let name=document.getElementById('pName').value.trim(),stock=Number(document.getElementById('pStock').value),cost=Number(document.getElementById('pCost').value),price=Number(document.getElementById('pPrice').value);if(!name||stock<0||cost<0||price<0){toast('Vérifie les informations du produit.');return}let old=data.products.find(p=>p.name.toLowerCase()===name.toLowerCase());if(old){old.stock+=stock;old.cost=cost;old.price=price}else data.products.push({id:Date.now(),name,stock,cost,price});['pName','pStock','pCost','pPrice'].forEach(id=>document.getElementById(id).value='');save();toast('Produit enregistré.')}
+function editProduct(id){let p=data.products.find(x=>x.id===id);let price=prompt('Nouveau prix de vente USD pour '+p.name,p.price);if(price===null)return;let n=Number(price);if(n<0||!Number.isFinite(n)){toast('Prix invalide.');return}p.price=n;p.priceChangedBy=user;p.priceChangedAt=now();save();toast('Prix modifié et changement enregistré.')}
+function restock(id){let p=data.products.find(x=>x.id===id),n=Number(prompt('Quantité à ajouter pour '+p.name,'0'));if(!Number.isFinite(n)||n<=0)return;p.stock+=n;save();toast('Stock mis à jour.')}
+function addExpense(){let desc=document.getElementById('expDesc').value.trim(),amount=Number(document.getElementById('expAmount').value);if(!desc||amount<=0){toast('Indique une description et un montant valide.');return}data.expenses.push({date:new Date().toISOString(),desc,amount,currency:document.getElementById('expCurrency').value,category:document.getElementById('expCategory').value,user});save();document.getElementById('expDesc').value='';document.getElementById('expAmount').value='';toast('Dépense enregistrée.')}
+function payCredit(){let customer=document.getElementById('creditCustomer').value,amount=Number(document.getElementById('creditPay').value),cur=document.getElementById('creditCurrency').value,debt=data.credits.find(x=>x.customer===customer);if(!debt||amount<=0){toast('Choisis un client et un montant valide.');return}let val=usd(amount,cur);if(val>debt.balanceUSD+0.0001){toast('Le remboursement dépasse le solde dû.');return}debt.balanceUSD-=val;debt.updated=now();debt.history.push({amount:val,type:'remboursement',date:now()});data.sales.push({date:new Date().toISOString(),product:'Remboursement crédit — '+customer,qty:1,price:amount,total:amount,currency:cur,method:'Remboursement crédit',user});save();document.getElementById('creditPay').value='';toast('Remboursement enregistré.')}
+function closeCash(){let expectedUSD=data.sales.filter(x=>x.method!=='Crédit client'&&x.currency==='USD'&&x.method!=='Remboursement crédit').reduce((a,x)=>a+x.total,0),expectedCDF=data.sales.filter(x=>x.method!=='Crédit client'&&x.currency==='CDF'&&x.method!=='Remboursement crédit').reduce((a,x)=>a+x.total,0);let cUSD=Number(document.getElementById('countUSD').value),cCDF=Number(document.getElementById('countCDF').value);if(cUSD<0||cCDF<0){toast('Montants comptés invalides.');return}data.closures.push({date:now(),expectedUSD,expectedCDF,countUSD:cUSD,countCDF:cCDF,user});save();toast('Clôture manuelle enregistrée.');}
+function saveSettings(){if(role!=='DG')return;let n=Number(document.getElementById('exchangeRate').value);if(n<=0){toast('Taux invalide.');return}data.rate=n;save();toast('Taux de change enregistré.')}
+function changePasswords(){if(role!=='DG')return;let a=document.getElementById('newDgPass').value,b=document.getElementById('newMgrPass').value;if(a.length<8||b.length<8){toast('Les deux codes doivent contenir au moins 8 caractères.');return}passwords={DG:a,Manager:b};localStorage.setItem(PASSKEY,JSON.stringify(passwords));document.getElementById('newDgPass').value='';document.getElementById('newMgrPass').value='';toast('Codes modifiés sur cet appareil.')}
+function downloadReport(){let rows=[['Type','Date','Détail','Montant','Devise','Responsable']];data.sales.forEach(x=>rows.push(['Vente',x.date,x.product+' x'+x.qty,x.total,x.currency,x.user]));data.expenses.forEach(x=>rows.push(['Dépense',x.date,x.desc,x.amount,x.currency,x.user]));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='rapport-espace-lamuka.csv';a.click();URL.revokeObjectURL(a.href)}
+</script>
+<script>if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>

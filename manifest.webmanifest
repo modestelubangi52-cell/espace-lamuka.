@@ -1,0 +1,10 @@
+{
+  "name": "ESPACE LAMUKA — Administration",
+  "short_name": "Lamuka",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#081b35",
+  "theme_color": "#081b35",
+  "description": "Gestion administrative d'ESPACE LAMUKA Bar & Lounge",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
